@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}
+Add Food
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">
+                    Add New Food Item
+                </h3>
+            </div>
+            <div class="card-body">
+                <form
+                    method="POST"
+                    enctype="multipart/form-data">
+                    <!-- Food Name -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Food Name
+                        </label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Category
+                        </label>
+                        <select
+                            name="category_id"
+                            class="form-select"
+                            required
+                        >
+                            <option value="">
+                                Select Category
+                            </option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">
+                                {{ category.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Price -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Price (₹)
+                        </label>
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="1"
+                            name="price"
+                            class="form-control"
+                            required
+                        >
+                    </div>
+                    <!-- Rating -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Rating
+                        </label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            min="1"
+                            max="5"
+                            name="rating"
+                            class="form-control"
+                            value="4.0"
+                        >
+                    </div>
+                    <!-- Image URL -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Food Image URL
+                        </label>
+                        <input
+                            type="url"
+                            name="image"
+                            class="form-control"
+                            placeholder="https://example.com/image.jpg"
+                            required
+                        >
+                    </div>
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Description
+                        </label>
+                        <textarea
+                            name="description"
+                            rows="5"
+                            class="form-control"
+                            required
+                        ></textarea>
+                    </div>
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                    >
+                        Save Food
+                    </button>
+                    <a
+                        href="/owner/manage-foods"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

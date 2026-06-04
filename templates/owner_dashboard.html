@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}
+Owner Dashboard
+{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        Restaurant Owner Dashboard
+    </h2>
+    <a
+        href="/owner/add-food"
+        class="btn btn-success"
+    >
+        + Add Food
+    </a>
+</div>
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <h5>
+                    Total Foods
+                </h5>
+                <h2 class="text-primary">
+
+                    {{ total_foods }}
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <h5>
+                    Total Orders
+                </h5>
+                <h2 class="text-success">
+                    {{ total_orders }}
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <h5>
+                    Pending Orders
+                </h5>
+                <h2 class="text-danger">
+                    {{ pending_orders }}
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Restaurant Details -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header">
+        Restaurant Information
+    </div>
+    <div class="card-body">
+        <h4>
+            {{ restaurant.name }}
+        </h4>
+        <p>
+            {{ restaurant.description }}
+        </p>
+        <p>
+            <strong>Address:</strong>
+            {{ restaurant.address }}
+        </p>
+        <p>
+            <strong>Rating:</strong>
+            ⭐ {{ restaurant.rating }}
+        </p>
+    </div>
+</div>
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <a
+            href="/owner/manage-foods"
+            class="btn btn-primary w-100 p-3"
+        >
+            Manage Foods
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a
+            href="/owner/orders"
+            class="btn btn-warning w-100 p-3"
+        >
+            View Orders
+        </a>
+    </div>
+</div>
+<!-- Recent Orders -->
+<div class="card shadow-sm border-0">
+    <div class="card-header">
+        Recent Orders
+    </div>
+    <div class="card-body">
+        {% if recent_orders %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>
+                        #{{ order.id }}
+                    </td>
+                    <td>
+                        {{ order.user.name }}
+                    </td>
+                    <td>
+                        ₹{{ order.total_amount }}
+                    </td>
+                    <td>
+                        {{ order.status }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">
+            No orders available.
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

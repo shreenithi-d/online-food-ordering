@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}
+My Orders
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">
+    My Orders
+</h2>
+{% if orders %}
+    {% for order in orders %}
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-light">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>
+                        Order ID:
+                    </strong>
+                    #{{ order.id }}
+                </div>
+                <div class="col-md-3">
+                    <strong>
+                        Date:
+                    </strong>
+                    {{ order.order_date }}
+                </div>
+                <div class="col-md-3">
+                    <strong>
+                        Total:
+                    </strong>
+                    ₹{{ order.total_amount }}
+                </div>
+                <div class="col-md-3">
+                    <strong>
+                        Status:
+                    </strong>
+                    {% if order.status == "Pending" %}
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                    {% elif order.status == "Preparing" %}
+                        <span class="badge bg-primary">
+                            Preparing
+                        </span>
+                    {% elif order.status == "Delivered" %}
+                        <span class="badge bg-success">
+                            Delivered
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary">
+                            {{ order.status }}
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.order_items %}
+                    <tr>
+                        <td>
+                            {{ item.food.name }}
+                        </td>
+                        <td>
+                            ₹{{ item.price }}
+                        </td>
+                        <td>
+                            {{ item.quantity }}
+                        </td>
+                        <td>
+                            ₹{{ item.price * item.quantity }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="alert alert-info">
+    You have not placed any orders yet.
+</div>
+<a
+    href="/dashboard"
+    class="btn btn-danger"
+>
+    Order Food
+</a>
+{% endif %}
+{% endblock %}

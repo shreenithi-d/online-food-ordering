@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}
+{{ category.name }}
+{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">
+            {{ category.name }}
+        </h2>
+        <p class="text-muted">
+            Browse foods in this category
+        </p>
+    </div>
+</div>
+<!-- Search -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="GET">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search food in this category..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+                <button
+                    class="btn btn-danger"
+                    type="submit">
+                    Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Foods -->
+<div class="row">
+    {% for food in foods.items %}
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <img
+                src="{{ food.image }}"
+                class="card-img-top"
+                style="height:200px; object-fit:cover;"
+                alt="{{ food.name }}"
+            >
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ food.name }}
+                </h5>
+                <p class="text-muted small">
+                    {{ food.restaurant.name }}
+                </p>
+                <p>
+                    ⭐ {{ food.rating }}
+                </p>
+                <h5 class="text-danger">
+                    ₹{{ food.price }}
+                </h5>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a
+                    href="/food/{{ food.id }}"
+                    class="btn btn-outline-danger w-100">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<!-- No Foods -->
+{% if foods.items|length == 0 %}
+<div class="alert alert-warning">
+    No foods found in this category.
+</div>
+{% endif %}
+<!-- Pagination -->
+{% if foods.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if foods.has_prev %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ foods.prev_num }}">
+                Previous
+            </a>
+        </li>
+        {% endif %}
+        {% for page_num in foods.iter_pages() %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == foods.page %}active{% endif %}">
+                    <a class="page-link"
+                       href="?page={{ page_num }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+        {% if foods.has_next %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ foods.next_num }}">
+                Next
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

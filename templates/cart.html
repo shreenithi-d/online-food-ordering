@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}
+My Cart
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">
+    Shopping Cart
+</h2>
+{% if cart_items %}
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img
+                                    src="{{ item.food.image }}"
+                                    width="80"
+                                    height="80"
+                                    class="rounded me-3"
+                                    style="object-fit:cover;"
+                                >
+                                <div>
+                                    <strong>
+                                        {{ item.food.name }}
+                                    </strong>
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ item.food.restaurant.name }}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            ₹{{ item.food.price }}
+                        </td>
+                        <td>
+                            <form
+                                action="/update_cart/{{ item.id }}"
+                                method="POST"
+                                class="d-flex"
+                            >
+                                <input
+                                    type="number"
+                                    name="quantity"
+                                    min="1"
+                                    value="{{ item.quantity }}"
+                                    class="form-control me-2"
+                                    style="width:90px;"
+                                >
+                                <button
+                                    type="submit"
+                                    class="btn btn-outline-primary"
+                                >
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            ₹{{ item.food.price * item.quantity }}
+                        </td>
+                        <td>
+                            <a
+                                href="/remove_cart_item/{{ item.id }}"
+                                class="btn btn-outline-danger"
+                            >
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="card mt-4 shadow-sm border-0">
+    <div class="card-body text-end">
+        <h4>
+            Total Amount:
+            <span class="text-danger">
+                ₹{{ total_amount }}
+            </span>
+        </h4>
+        <form action="/place_order" method="POST">
+            <button
+                type="submit"
+                class="btn btn-success btn-lg mt-3"
+            >
+                Place Order
+            </button>
+        </form>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+    Your cart is empty.
+</div>
+<a
+    href="/dashboard"
+    class="btn btn-danger"
+>
+    Continue Shopping
+</a>
+{% endif %}
+{% endblock %}

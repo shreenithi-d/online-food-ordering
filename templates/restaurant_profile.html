@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}
+Restaurants
+{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        Restaurants
+    </h2>
+</div>
+<!-- Search -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form method="GET">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search restaurants..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Restaurant Cards -->
+<div class="row">
+    {% for restaurant in restaurants.items %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <img
+                src="{{ restaurant.image }}"
+                class="card-img-top"
+                style="height:220px; object-fit:cover;"
+                alt="{{ restaurant.name }}"
+            >
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ restaurant.name }}
+                </h5>
+                <p class="text-muted">
+                    ⭐ {{ restaurant.rating }}
+                </p>
+                <p>
+                    {{ restaurant.address }}
+                </p>
+                <p>
+                    {{ restaurant.description[:120] }}...
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a
+                    href="/restaurant/{{ restaurant.id }}"
+                    class="btn btn-outline-danger w-100"
+                >
+                    View Restaurant
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<!-- No Restaurants -->
+{% if restaurants.items|length == 0 %}
+<div class="alert alert-warning">
+    No restaurants found.
+</div>
+{% endif %}
+<!-- Pagination -->
+{% if restaurants.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if restaurants.has_prev %}
+        <li class="page-item">
+            <a
+                class="page-link"
+                href="?page={{ restaurants.prev_num }}"
+            >
+                Previous
+            </a>
+        </li>
+        {% endif %}
+        {% for page_num in restaurants.iter_pages() %}
+            {% if page_num %}
+            <li class="page-item {% if page_num == restaurants.page %}active{% endif %}">
+                <a
+                    class="page-link"
+                    href="?page={{ page_num }}"
+                >
+                    {{ page_num }}
+                </a>
+            </li>
+            {% endif %}
+        {% endfor %}
+        {% if restaurants.has_next %}
+        <li class="page-item">
+            <a
+                class="page-link"
+                href="?page={{ restaurants.next_num }}"
+            >
+                Next
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

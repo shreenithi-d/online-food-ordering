@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}
+{{ food.name }}
+{% endblock %}
+{% block content %}
+<div class="row">
+    <!-- Food Image -->
+    <div class="col-md-6 mb-4">
+        <img
+            src="{{ food.image }}"
+            class="img-fluid rounded shadow"
+            alt="{{ food.name }}"
+            style="width:100%; height:450px; object-fit:cover;"
+        >
+    </div>
+    <!-- Food Details -->
+    <div class="col-md-6">
+        <h1 class="fw-bold">
+            {{ food.name }}
+        </h1>
+        <p class="text-muted fs-5">
+            {{ food.restaurant.name }}
+
+        </p>
+        <p>
+            ⭐ {{ food.rating }}
+        </p>
+        <h2 class="text-danger mb-4">
+            ₹{{ food.price }}
+        </h2>
+        <p class="mb-4">
+            {{ food.description }}
+        </p>
+        <div class="mb-4">
+            <strong>Category:</strong>
+            {{ food.category.name }}
+        </div>
+        <div class="mb-4">
+            <strong>Restaurant:</strong>
+            {{ food.restaurant.name }}
+        </div>
+        <!-- Add To Cart -->
+        <form method="POST" action="/add_to_cart/{{ food.id }}">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Quantity
+                    </label>
+                    <input
+                        type="number"
+                        name="quantity"
+                        class="form-control"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+            </div>
+            <button
+                type="submit"
+                class="btn btn-danger btn-lg">
+                <i class="bi bi-cart-plus"></i>
+                Add To Cart
+            </button>
+        </form>
+    </div>
+</div>
+<hr class="my-5">
+<!-- Similar Foods -->
+<h3 class="mb-4">
+    Similar Foods
+</h3>
+<div class="row">
+    {% for item in similar_foods %}
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <img
+                src="{{ item.image }}"
+                class="card-img-top"
+                style="height:200px; object-fit:cover;"
+                alt="{{ item.name }}"
+            >
+            <div class="card-body">
+                <h5>
+                    {{ item.name }}
+                </h5>
+                <p class="text-muted small">
+                    {{ item.restaurant.name }}
+                </p>
+                <h6 class="text-danger">
+                    ₹{{ item.price }}
+                </h6>
+            </div>
+            <div class="card-footer bg-white border-0">
+                <a
+                    href="/food/{{ item.id }}"
+                    class="btn btn-outline-danger w-100">
+                    View
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
