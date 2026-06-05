@@ -1,111 +1,179 @@
 {% extends "base.html" %}
+
 {% block title %}
 Dashboard
 {% endblock %}
+
 {% block content %}
+
 <!-- Hero Section -->
-<div class="hero-banner mb-5 shadow">
+
+<div class="p-5 mb-5 bg-danger text-white rounded shadow">
+
     <div class="container">
+
         <h1 class="display-5 fw-bold">
             Delicious Food Delivered Fast
         </h1>
+
         <p class="lead">
             Discover thousands of foods from hundreds of restaurants.
         </p>
+
         <a href="#foods" class="btn btn-light btn-lg">
             Order Now
         </a>
+
     </div>
+
 </div>
+
 <!-- Categories -->
+
 <div class="d-flex justify-content-between align-items-center mb-3">
+
     <h3>
         Food Categories
     </h3>
+
 </div>
+
 <div class="row mb-5">
+
     {% for category in categories %}
+
     <div class="col-md-3 mb-3">
+
         <a href="/category/{{ category.id }}"
            class="text-decoration-none">
+
             <div class="card shadow-sm border-0 text-center h-100">
+
                 <div class="card-body">
+
                     <h5 class="fw-bold text-dark">
                         {{ category.name }}
                     </h5>
+
                 </div>
+
             </div>
+
         </a>
+
     </div>
+
     {% endfor %}
+
 </div>
+
 <!-- Restaurants -->
+
 <div class="d-flex justify-content-between align-items-center mb-3">
+
     <h3>
         Popular Restaurants
     </h3>
+
 </div>
+
 <div class="row mb-5">
+
     {% for restaurant in restaurants[:8] %}
+
     <div class="col-md-3 mb-4">
+
         <div class="card shadow-sm border-0 h-100">
+
             <img
                 src="{{ restaurant.image }}"
                 class="card-img-top"
                 style="height:180px; object-fit:cover;"
                 alt="Restaurant Image"
             >
+
             <div class="card-body">
+
                 <h5 class="card-title">
                     {{ restaurant.name }}
                 </h5>
+
                 <p class="text-muted">
                     ⭐ {{ restaurant.rating }}
                 </p>
+
                 <p class="small">
                     {{ restaurant.address }}
                 </p>
+
             </div>
+
         </div>
+
     </div>
+
     {% endfor %}
+
 </div>
+
 <!-- Foods -->
+
 <h3 class="mb-4" id="foods">
     Featured Foods
 </h3>
+
 <div class="row">
+
     {% for food in foods[:12] %}
+
     <div class="col-md-3 mb-4">
+
         <div class="card shadow-sm border-0 h-100">
+
             <img
                 src="{{ food.image }}"
                 class="card-img-top"
                 style="height:200px; object-fit:cover;"
                 alt="{{ food.name }}"
             >
+
             <div class="card-body">
+
                 <h5 class="card-title">
                     {{ food.name }}
                 </h5>
+
                 <p class="text-muted">
                     {{ food.restaurant.name }}
                 </p>
+
                 <p>
                     ⭐ {{ food.rating }}
                 </p>
+
                 <h5 class="text-danger">
                     ₹{{ food.price }}
                 </h5>
+
             </div>
+
             <div class="card-footer bg-white border-0">
+
                 <a href="/food/{{ food.id }}"
                    class="btn btn-outline-danger w-100">
+
                     View Details
+
                 </a>
+
             </div>
+
         </div>
+
     </div>
+
     {% endfor %}
+
 </div>
+
 {% endblock %}
